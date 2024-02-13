@@ -10,7 +10,7 @@
 ## Branch
 - 作業ブランチは、Issue詳細ページ右側`Development` → `create a branch`リンクから作成してください。
 - 命名は日本語やマルチバイト文字を避け、なるべく英数字で右記形式としてください：`<Issue番号>-<作業の概要>`<br>
-例：「7-vscode-hosting」、「10-hp-design-fix」<br>
+例：`7-vscode-hosting`、`10-hp-design-fix`<br>
 ※`<作業の概要>`の形式は、英数字であればPascal形式やchain-case形式などの形式は任意で構いません。
 - ブランチ作成後、ローカル環境でfetch、checkoutを行ってください。
    ```
@@ -21,12 +21,16 @@
 ## Commit
 - 後から履歴を追いやすいよう、適当な作業の区切りごとにコミットを行うようにしてください。
 - コミットメッセージの形式は右記の通りとします：`#<ブランチ番号> <作業の概要>`<br>
-例：「#1 クラス図の修正」「#10 HPデザイン修正編集」
+例：`#1 クラス図の修正`、`#10 HPデザイン修正編集`
+- コミット時に自動でフォーマット・構文チェックが行われます。<br>
+下記のようなエラーが表示された際は `Gitログを開く` もしくは `コマンド出力を表示する` を押下し、エラー箇所の修正を行ってください。<br>
+![image](https://github.com/FltSv/GalleryFound/assets/23271500/dac01065-5f31-40a7-954c-02c2f1756eb0)
+
 
 ## Pull Request (PR)
 - 作業が終わったら、 [Branches · FltSv/GalleryFound](https://github.com/FltSv/GalleryFound/branches) より自分の作業ブランチを探し、<br>
 `New pull request` ボタンからPRを作成します。
-    - タイトルの形式は右記の通りとします：`#<ブランチ番号> <作業の概要>`<br>
+    - タイトルの形式は右記の通りとします：`#<ブランチ番号> <ブランチ全体の作業概要>`<br>
 例：「#1 クラス構造変更」、「#7 vscode hostingルート修正」
     - `Reviewers` はデフォルトでレポジトリ管理者が設定されていますが、必要に応じて他者の追加を検討してください。
     - `Assignees` は基本的に `assign yourself` で自分を設定します。
@@ -40,3 +44,13 @@
     1. レビュワーは修正内容を確認し、resolveもしくは追加の指摘を行います。
 - 具体的なフローについては、下記を参照してください。<br>
 [GitHub における PR レビュープロセス - conversation の活用](https://developer.mamezou-tech.com/blogs/2022/06/29/reviewing-pr-on-github/)
+### 競合発生時
+1. VsCodeのターミナルで下記を実行します:
+    ```
+    git checkout master
+    git pull
+    git checkout <作業ブランチ>
+    git merge master
+    ```
+1. VsCode上でマージを解決できるようになるため、解決を行う
+1. `#<issue番号> 競合解決` などのメッセージでpushを行う
