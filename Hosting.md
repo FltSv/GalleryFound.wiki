@@ -6,20 +6,13 @@
 > [!NOTE]
 > CUI操作は、特機無き限り /Hosting にて実行するものとします。
 
-## ローカルにおけるWebページ（JavaScript）のビルドおよびテスト
-- 下記のコマンドを実行し、CUIに表示されたURLにアクセスすることで、<br>
-本番環境をローカルでエミュレートできます。
+## ローカルにおけるWebページ（＋JavaScript）のビルドおよびテスト
+- 下記のコマンドを実行することでローカルでWebページがホストされ、<br>
+またJavaScriptなどの変更が反映されるようになります。（Webページ要リロード）
     ```
-    npx firebase emulators:start
+    npm run start
     ```
-- 変更したJavaScriptファイルを反映させるには、下記のコマンドを実行してください。
-    ```
-    npx webpack --mode development
-    ```
-    自動的に変更を適用したい場合、下記を実行してください。
-    ```
-    npx webpack --watch --mode development
-    ```
+    実行を停止する場合、 `Ctrl + C` を押します。
 
 
 ## Webサイトへの自動デプロイ
