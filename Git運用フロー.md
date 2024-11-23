@@ -69,4 +69,9 @@
       ```
 1. `develop` -> `master` へマージ
 1. Android/iOSアプリで新バージョンリリース
-1. マージコミットにタグを付けてリリースノート作成
+1. マージコミットにタグを付けて変更差分の生成
+    - 次のバージョンを記入
+    - Targetは `master`  
+![image](https://github.com/user-attachments/assets/789afee0-db99-44a9-af5b-0d6eefa1a4eb)
+    - 自動生成した差分は「次回リリース予定」の手前に持ってくる
+1. リリースノートの公開
