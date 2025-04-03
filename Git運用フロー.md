@@ -43,8 +43,11 @@
     1. 指摘コメントに対し、処置を行った旨や処置を行う必要が無い旨などの返信を行ってください。<br>
 この時点ではレビュイー（レビューされる人）は指摘のresolve（解決）は行いません。
     1. レビュワーは修正内容を確認し、resolveもしくは追加の指摘を行います。
-- 具体的なフローについては、下記を参照してください。<br>
+- 問題ない場合、承認を行います。  
+[必須レビューでのプルリクエストの承認 - GitHub Docs](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews)
+- より詳細なフローについては、下記を参照してください。<br>
 [GitHub における PR レビュープロセス - conversation の活用](https://developer.mamezou-tech.com/blogs/2022/06/29/reviewing-pr-on-github/)
+
 ### 競合発生時
 1. VsCodeのターミナルで下記を実行します:
     ```
