@@ -88,15 +88,24 @@
 ※ バージョンは適宜書き換える
     - 過去バージョンから現在までのコミットログを取得
         ```
-        git log v0.4.1..HEAD --pretty=format:"%h %s"
+        git log v0.6.1..HEAD --pretty=format:"%h %s"
+        ```
+        ```
+        git log v0.6.1..HEAD --pretty=format:"{message: %s},"
         ```
     - 対象のマイルストーンが割り当てられたIssue一覧を取得
         ```
-        gh issue list -m "v0.5.0" -s "all"
+        gh issue list -m "v0.6.2" -s "all"
+        ```
+        ```
+        gh issue list -m "v0.6.2" -s "all" --json number,title,author,labels,url
         ```
     - 対象のマイルストーンが割り当てられたPR一覧を取得
         ```
-        gh pr list -S "milestone:v0.5.1" -s "all"
+        gh pr list -S "milestone:v0.6.2" -s "all"
+        ```
+        ```
+        gh pr list -S "milestone:v0.6.2" --state merged --limit 100 --json number,title,author,labels,url                
         ```
 1. 下記のプロンプトと上記で得た情報を合わせてLLMへ投げる
 ```
@@ -130,4 +139,19 @@
 対応するIssue No.: 
 
 対応するPR No.: 
+```
+```
+{
+  "version": "v0.6.2",          // 生成対象のバージョンタグ（必須）
+  "prevVersion": "v0.6.1",      // 直前のバージョンタグ（必須）
+  "changes": [                  // PR／Issue／コミット要約（必須）
+    { "id": 321, "title": "○○機能の追加", "author": "@FltSv", "type": "feat" },
+    { "id": 322, "title": "××バグ修正",   "author": "@hoge",  "type": "fix" },
+    ...
+  ],
+  "breakingChanges": [          // 破壊的変更があれば列挙（省略可）
+    "API のレスポンス形式を変更 ..."
+  ],
+  "notes": "配信遅延の可能性あり" // 追加で伝えたい注記（省略可）
+}
 ```
